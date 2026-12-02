@@ -1,0 +1,3 @@
+@model List<SharedFinding>
+@{ViewData["Title"]="Shared findings";}
+<div class="customer-page"><h1>Shared findings</h1><p class="muted">Reviews and notices shared specifically with your account.</p><div class="finding-list">@foreach(var finding in Model){<a class="finding-card" asp-action="Details" asp-route-id="@finding.Id"><h2>@finding.Title</h2><p>Shared @finding.SharedAt.ToString("dd MMM yyyy HH:mm") UTC</p><span>View shared notices →</span></a>}</div>@if(Model.Count==0){<section class="panel empty-state"><h2>No shared findings yet</h2><p>Your ANDtr contact’s shared findings will appear here.</p></section>}</div>
