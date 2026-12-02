@@ -1,0 +1,8 @@
+@model Notice
+@{ ViewData["Title"] = Model.Title; }
+<a asp-action="Index" class="back-link">← Notice library</a><div class="eyebrow">@Model.Reference</div><h1>@Model.Title</h1>
+<div class="panel"><div class="mb-3"><span class="severity severity-@Model.Severity">@Model.Severity</span><span class="meta ms-2">@Model.NoticeDate.ToString("dd MMM yyyy")</span></div>
+<dl class="row"><dt class="col-sm-3">Manufacturer</dt><dd class="col-sm-9">@Model.Manufacturer.Name</dd><dt class="col-sm-3">Equipment</dt><dd class="col-sm-9">@Model.EquipmentType.Name</dd><dt class="col-sm-3">Model</dt><dd class="col-sm-9">@Model.Model</dd><dt class="col-sm-3">Serial numbers</dt><dd class="col-sm-9">@Model.SerialNumbers</dd></dl>
+<h2>Notice information</h2><p class="preserve">@Model.Description</p><h2>Hazard and risk</h2><p class="preserve">@Model.HazardRisk</p><h2>Recommended action</h2><p class="preserve">@Model.RecommendedAction</p>
+@if(Uri.TryCreate(Model.SourceUrl, UriKind.Absolute, out var source) && (source.Scheme=="https" || source.Scheme=="http")){<a href="@source" target="_blank" rel="noopener noreferrer">Open official source ↗</a>}
+</div><div class="panel mt-3"><h2>Record your findings</h2><p>Add this notice to a review to save private comments and analysis.</p><a class="btn btn-primary" asp-controller="Reviews" asp-action="Index">Open saved reviews</a></div>
