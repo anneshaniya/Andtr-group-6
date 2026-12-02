@@ -1,0 +1,3 @@
+@model Review
+@{ViewData["Title"]="Report preview";}
+<section class="panel report-preview"><div class="page-heading"><h1>Report preview</h1><button class="button" type="button" data-print>Print / save as PDF</button></div>@foreach(string line in ViewBag.Lines){<p class="preserve">@line</p>}</section>
