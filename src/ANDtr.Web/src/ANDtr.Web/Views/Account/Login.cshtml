@@ -1,0 +1,26 @@
+@model LoginInput
+@{ViewData["Title"]=Model.AccountType=="Employee"?"Employee login":"Customer login";}
+<section class="panel original-login">
+    <div class="eyebrow">WELCOME TO ANDtr</div>
+    <div class="segmented login-types mb-4" aria-label="Choose login type">
+        <a class="@(Model.AccountType!="Employee"?"active":"")" asp-action="CustomerLogin" asp-route-returnUrl="@Model.ReturnUrl">Customer login</a>
+        <a class="@(Model.AccountType=="Employee"?"active":"")" asp-action="EmployeeLogin" asp-route-returnUrl="@Model.ReturnUrl">Employee login</a>
+    </div>
+    <h1>@(Model.AccountType=="Employee"?"Employee login":"Customer login")</h1>
+    <p class="text-secondary">@(Model.AccountType=="Employee"?"Use your ANDtr employee account to search notices and manage reviews.":"Sign in to view the findings shared with you.")</p>
+    <form asp-action="Login" method="post">
+        <input asp-for="ReturnUrl" type="hidden"/>
+        <input asp-for="AccountType" type="hidden"/>
+        <div asp-validation-summary="All" class="validation" role="alert"></div>
+        <label asp-for="Email"></label><input asp-for="Email" autocomplete="username" placeholder="Enter your email" required/>
+        <label asp-for="Password"></label>
+        <div class="password-field"><input asp-for="Password" autocomplete="current-password" placeholder="Enter your password" required/><button type="button" data-password-toggle aria-controls="Password" aria-pressed="false">Show</button></div>
+        <button class="button primary full-width mt-4">Sign in securely</button>
+    </form>
+    @if(Model.AccountType!="Employee") {
+        <p class="small mt-3 mb-0">New customer? <a asp-action="Register">Create a customer account</a></p>
+    } else {
+        <p class="small muted mt-3 mb-0">Employee accounts are provided by your ANDtr administrator.</p>
+    }
+    <p class="small muted mt-2 mb-0"><a asp-action="Help" asp-fragment="password">Forgot password or need help?</a></p>
+</section>
