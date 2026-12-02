@@ -1,0 +1,13 @@
+@model List<Review>
+@{ViewData["Title"]="Smart search";}
+<div class="page-heading"><div><h1>Smart search</h1><p class="muted">Choose a saved review to find notices with suggestions, similar terms and typo tolerance, share selected findings, or generate a report.</p></div><a class="button" asp-action="Index">Saved reviews</a></div>
+<section class="panel">
+@foreach(var review in Model){
+<article class="review-summary"><h2>@review.Title</h2><p>@review.Description</p><div class="d-flex gap-2 flex-wrap">
+<a class="button primary" asp-controller="Sharing" asp-action="Index" asp-route-id="@review.Id">Smart search</a>
+<a class="button" asp-controller="Sharing" asp-action="Index" asp-route-id="@review.Id" asp-fragment="share-customer">Share with customer</a>
+<a class="button" asp-controller="Sharing" asp-action="Index" asp-route-id="@review.Id" asp-fragment="generate-report">Generate report</a>
+</div></article>
+}
+@if(Model.Count==0){<div class="empty-state"><h2>Create a review to get started</h2><p>Save a review, then search for notices, share comments and export findings.</p><a class="button primary" asp-action="Create">+ New review</a></div>}
+</section>
